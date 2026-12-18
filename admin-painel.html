@@ -30,6 +30,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden] { display: none !important; }
         body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; overflow: hidden; }
         h1, h2, h3, .sidebar-header, .card-header { font-family: 'Sora', sans-serif; }
 
@@ -278,6 +279,11 @@
         .chip.on{background:var(--primary);border-color:var(--primary);color:#07142b}
         .toolbar .grow{margin-left:auto;font-size:13px;color:var(--text-muted)}
         .alunos-view{display:none}
+        .permissoes-admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 16px;padding:14px;border:1px solid var(--border);border-radius:10px}
+        .permissoes-admin legend{padding:0 6px;color:var(--text-muted);font-size:12px;font-weight:700}
+        .permissoes-admin label{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-main);font-size:12px;text-transform:none}
+        .permissoes-admin input[type="checkbox"]{width:16px;height:16px;margin:0;accent-color:var(--primary)}
+        .permissoes-resumo{color:var(--text-muted);font-size:12px;line-height:1.6}
     </style>
 </head>
 <body>
@@ -295,7 +301,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Navegação administrativa">
         <div class="sidebar-header">
             <div class="sidebar-header-titulo"><i class="fas fa-shield-alt"></i> PAINEL ADMIN</div>
-            <div class="manutencao-controle" aria-live="polite">
+            <div class="manutencao-controle" data-owner-only aria-live="polite">
                 <div class="manutencao-status">
                     <span id="status-label">Verificando...</span>
                     <small>Controle de acesso ao site</small>
@@ -305,45 +311,45 @@
         </div>
         <nav>
             <div class="menu-section-label">Sistema</div>
-            <div class="nav-item active" id="menu-geral" onclick="exibirTela('visao-geral', this)">
+            <div class="nav-item active" id="menu-geral" data-admin-permission="visao-geral" onclick="exibirTela('visao-geral', this)">
                 <i class="fas fa-home"></i> Visão Geral
             </div>
-            <div class="nav-item" id="menu-alunos" onclick="exibirTela('visao-alunos', this)">
+            <div class="nav-item" id="menu-alunos" data-admin-permission="visao-alunos" onclick="exibirTela('visao-alunos', this)">
                 <i class="fas fa-users"></i> Alunos Cadastrados
             </div>
-            <div class="nav-item" id="menu-turmas" onclick="exibirTela('visao-turmas', this)">
+            <div class="nav-item" id="menu-turmas" data-admin-permission="visao-turmas" onclick="exibirTela('visao-turmas', this)">
                 <i class="fas fa-clipboard-list"></i> Turmas e Chamada
             </div>
-            <div class="nav-item" id="menu-aula-viva" onclick="exibirTela('visao-aula-viva', this)">
+            <div class="nav-item" id="menu-aula-viva" data-admin-permission="visao-aula-viva" onclick="exibirTela('visao-aula-viva', this)">
                 <i class="fas fa-broadcast-tower"></i> Aula ao vivo
             </div>
-            <div class="nav-item" onclick="exibirTela('visao-certificados', this)">
+            <div class="nav-item" data-admin-permission="visao-certificados" onclick="exibirTela('visao-certificados', this)">
                 <i class="fas fa-certificate"></i> Certificados
             </div>
-            <div class="nav-item" id="menu-avaliacoes" onclick="exibirTela('visao-avaliacoes', this)">
+            <div class="nav-item" id="menu-avaliacoes" data-admin-permission="visao-avaliacoes" onclick="exibirTela('visao-avaliacoes', this)">
                 <i class="fas fa-star"></i> Avaliações do curso
             </div>
-            <div class="nav-item" id="menu-recursos-prova" onclick="exibirTela('visao-recursos-prova', this)">
+            <div class="nav-item" id="menu-recursos-prova" data-admin-permission="visao-recursos-prova" onclick="exibirTela('visao-recursos-prova', this)">
                 <i class="fas fa-file-circle-question"></i> Recursos da prova
             </div>
             <button type="button" class="nav-item submenu-toggle" id="menu-comunicacao" onclick="toggleSubmenuComunicacao()" aria-expanded="false" aria-controls="submenu-comunicacao">
                 <i class="fas fa-bullhorn"></i> Recados e calendário <i class="fas fa-chevron-down submenu-chevron"></i>
             </button>
             <div id="submenu-comunicacao" class="nav-submenu">
-                <div class="nav-subitem" onclick="exibirTela('visao-recados', this)"><i class="fas fa-bullhorn"></i> Alerta global</div>
-                <div class="nav-subitem" onclick="exibirTela('visao-calendario', this)"><i class="fas fa-calendar-alt"></i> Calendário alunos</div>
-                <div class="nav-subitem" onclick="exibirTela('visao-changelog', this)"><i class="fas fa-sparkles"></i> Novidades da plataforma</div>
+                <div class="nav-subitem" data-admin-permission="visao-recados" onclick="exibirTela('visao-recados', this)"><i class="fas fa-bullhorn"></i> Alerta global</div>
+                <div class="nav-subitem" data-admin-permission="visao-calendario" onclick="exibirTela('visao-calendario', this)"><i class="fas fa-calendar-alt"></i> Calendário alunos</div>
+                <div class="nav-subitem" data-admin-permission="visao-changelog" onclick="exibirTela('visao-changelog', this)"><i class="fas fa-sparkles"></i> Novidades da plataforma</div>
             </div>
-            <div class="nav-item" onclick="exibirTela('visao-admins', this)">
+            <div class="nav-item" id="menu-admins" data-owner-only onclick="exibirTela('visao-admins', this)">
                 <i class="fas fa-user-shield"></i> Administradores
             </div>
-            <div class="nav-item" style="background:#12295a; color:#2dd4bf; font-weight:700;" onclick="window.open('https://supabase.com', '_blank')">
+            <div class="nav-item" data-owner-only style="background:#12295a; color:#2dd4bf; font-weight:700;" onclick="window.open('https://supabase.com', '_blank')">
                 <i class="fas fa-database"></i> Banco no Supabase
             </div>
             <div class="nav-item" onclick="sairAdmin()"><i class="fas fa-sign-out-alt"></i> Sair</div>
         </nav>
-        <div class="menu-section-label">Suporte Alunos</div>
-        <div id="lista-contatos" class="lista-contatos"></div>
+        <div class="menu-section-label" data-admin-permission="suporte">Suporte Alunos</div>
+        <div id="lista-contatos" class="lista-contatos" data-admin-permission="suporte"></div>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="fecharMenuLateral()" aria-hidden="true"></div>
 
@@ -374,7 +380,7 @@
             <div id="dashboard-atualizado" class="dashboard-legenda" style="margin:-12px 0 18px;"></div>
             <div class="stats">
                 <div class="stat"><b id="m-total">–</b><span>Alunos cadastrados</span></div>
-                <button type="button" class="stat alerta" onclick="irParaPendentes()" aria-label="Ver alunos aguardando aprovação"><b id="m-pend">–</b><span>Aguardando aprovação</span></button>
+                <button type="button" class="stat alerta" data-admin-permission="visao-alunos" onclick="irParaPendentes()" aria-label="Ver alunos aguardando aprovação"><b id="m-pend">–</b><span>Aguardando aprovação</span></button>
                 <div class="stat"><b id="m-apr">–</b><span>Alunos aprovados</span></div>
                 <div class="stat"><b id="m-prova">–</b><span>Aprovados na prova final</span></div>
                 <div class="stat"><b id="m-cert">–</b><span>Certificados emitidos</span></div>
@@ -383,10 +389,10 @@
             <section class="dashboard-atalhos" aria-labelledby="titulo-atalhos">
                 <h2 id="titulo-atalhos">Ações rápidas</h2>
                 <div class="atalhos-grid">
-                    <button type="button" class="atalho-rapido" onclick="irParaPendentes()"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar aprovações pendentes</button>
-                    <button type="button" class="atalho-rapido" onclick="exibirTela('visao-turmas', document.getElementById('menu-turmas'))"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Fazer chamada da turma</button>
-                    <button type="button" class="atalho-rapido" onclick="exibirTela('visao-recados', document.getElementById('menu-comunicacao'))"><i class="fas fa-bullhorn" aria-hidden="true"></i> Publicar recado para alunos</button>
-                    <button type="button" class="atalho-rapido" onclick="abrirChamadoPrioritario()"><i class="fas fa-headset" aria-hidden="true"></i> Atender chamado de suporte</button>
+                    <button type="button" class="atalho-rapido" data-admin-permission="visao-alunos" onclick="irParaPendentes()"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar aprovações pendentes</button>
+                    <button type="button" class="atalho-rapido" data-admin-permission="visao-turmas" onclick="exibirTela('visao-turmas', document.getElementById('menu-turmas'))"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Fazer chamada da turma</button>
+                    <button type="button" class="atalho-rapido" data-admin-permission="visao-recados" onclick="exibirTela('visao-recados', document.getElementById('menu-comunicacao'))"><i class="fas fa-bullhorn" aria-hidden="true"></i> Publicar recado para alunos</button>
+                    <button type="button" class="atalho-rapido" data-admin-permission="suporte" onclick="abrirChamadoPrioritario()"><i class="fas fa-headset" aria-hidden="true"></i> Atender chamado de suporte</button>
                 </div>
             </section>
             <div class="dashboard-graficos">
@@ -419,7 +425,7 @@
                     <h2 id="titulo-avaliacoes-dashboard"><i class="fas fa-star" style="color:var(--warning);"></i> Avaliações do curso</h2>
                     <p id="resumo-avaliacoes-dashboard">Carregando avaliações...</p>
                     <div id="grafico-avaliacoes-dashboard" aria-live="polite"></div>
-                    <button type="button" class="btn btn-primary" style="margin-top:16px;" onclick="exibirTela('visao-avaliacoes', document.getElementById('menu-avaliacoes'))">
+                    <button type="button" class="btn btn-primary" data-admin-permission="visao-avaliacoes" style="margin-top:16px;" onclick="exibirTela('visao-avaliacoes', document.getElementById('menu-avaliacoes'))">
                         Ver todas as avaliações
                     </button>
                 </section>
@@ -587,7 +593,7 @@
             <div class="admin-card" style="border-top-color:var(--warning);">
                 <div class="card-header"><i class="fas fa-star"></i> Avaliações do curso</div>
                 <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px;">Notas e comentários enviados pelos alunos. Cada aluno pode atualizar a própria avaliação.</p>
-                <button type="button" class="btn btn-primary" style="margin-bottom:16px;" onclick="exibirTela('visao-recursos-prova', document.getElementById('menu-recursos-prova'))">
+                <button type="button" class="btn btn-primary" data-admin-permission="visao-recursos-prova" style="margin-bottom:16px;" onclick="exibirTela('visao-recursos-prova', document.getElementById('menu-recursos-prova'))">
                     <i class="fas fa-file-circle-question"></i> Gerenciar recursos da prova final
                 </button>
                 <div id="resumo-avaliacoes" class="dashboard-legenda" aria-live="polite" style="margin-bottom:16px;"></div>
@@ -619,13 +625,16 @@
         <div id="visao-admins" class="alunos-view scroll-container">
             <div class="admin-card" style="border-top-color: var(--purple);">
                 <div class="card-header"><i class="fas fa-user-shield"></i> Administradores</div>
-                <p style="color:var(--text-muted); margin-bottom:16px;">Só os e-mails desta lista entram no painel. A pessoa precisa ter conta e e-mail confirmado no sistema.</p>
+                <p style="color:var(--text-muted); margin-bottom:16px;">O dono tem acesso completo. Para cada outro administrador, marque as abas que ele poderá acessar. A pessoa precisa ter conta e e-mail confirmado no sistema.</p>
                 <div class="toolbar">
                     <input type="email" id="novo-adm" placeholder="email@exemplo.com" style="flex:1;min-width:220px;padding:10px 12px;border:2px solid var(--border);border-radius:8px" aria-label="E-mail do novo administrador">
                     <button class="btn btn-primary" onclick="adicionarAdmin()"><i class="fas fa-plus"></i> Adicionar</button>
                 </div>
+                <fieldset id="novo-adm-permissoes" class="permissoes-admin">
+                    <legend>Abas permitidas para este administrador</legend>
+                </fieldset>
                 <div class="table-container"><table>
-                    <thead><tr><th>E-mail</th><th>Adicionado em</th><th>Ação</th></tr></thead>
+                    <thead><tr><th>E-mail e abas autorizadas</th><th>Adicionado em</th><th>Ação</th></tr></thead>
                     <tbody id="tabela-admins"></tbody>
                 </table></div>
             </div>
@@ -678,7 +687,69 @@
     <script>
         const SUPABASE_URL = 'https://ityqcemfbdzgsfmyisqc.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_p6rMiOpEoL6smdIXgOaclQ_TNK0MwNA';
+        const URL_RESET_SENHA = 'https://joseleblanc.github.io/montagemcomputador/reset-senha.html';
         const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const ADMIN_OWNER_EMAIL = 'joseestevaodea@gmail.com';
+        const ADMIN_PERMISSION_TABS = [
+            { key: 'visao-geral', label: 'Visão Geral' },
+            { key: 'visao-alunos', label: 'Alunos Cadastrados' },
+            { key: 'visao-turmas', label: 'Turmas e Chamada' },
+            { key: 'visao-aula-viva', label: 'Aula ao vivo' },
+            { key: 'visao-certificados', label: 'Certificados' },
+            { key: 'visao-avaliacoes', label: 'Avaliações do curso' },
+            { key: 'visao-recursos-prova', label: 'Recursos da prova' },
+            { key: 'visao-recados', label: 'Alerta global' },
+            { key: 'visao-calendario', label: 'Calendário alunos' },
+            { key: 'visao-changelog', label: 'Novidades da plataforma' },
+            { key: 'suporte', label: 'Suporte aos alunos' }
+        ];
+        let permissoesAdmin = [];
+        let adminDono = false;
+
+        function permissaoAdminParaTela(id) {
+            return id === 'visao-chat' ? 'suporte' : id;
+        }
+
+        function adminTemPermissao(chave) {
+            return adminDono || permissoesAdmin.includes(chave);
+        }
+
+        function renderizarOpcoesPermissao(conteiner, selecionadas) {
+            conteiner.innerHTML = ADMIN_PERMISSION_TABS.map(({ key, label }) => `
+                <label><input type="checkbox" value="${key}" ${selecionadas.includes(key) ? 'checked' : ''}> ${label}</label>
+            `).join('');
+        }
+        renderizarOpcoesPermissao(document.getElementById('novo-adm-permissoes'), []);
+
+        function aplicarPermissoesAdmin() {
+            document.querySelectorAll('[data-admin-permission]').forEach(elemento => {
+                elemento.hidden = !adminTemPermissao(elemento.dataset.adminPermission);
+            });
+            document.querySelectorAll('[data-owner-only]').forEach(elemento => {
+                elemento.hidden = !adminDono;
+            });
+
+            const submenu = document.getElementById('submenu-comunicacao');
+            const menuComunicacao = document.getElementById('menu-comunicacao');
+            const temComunicacao = submenu.querySelector('[data-admin-permission]:not([hidden])') !== null;
+            submenu.hidden = !temComunicacao;
+            menuComunicacao.hidden = !temComunicacao;
+            document.getElementById('visao-admins').hidden = !adminDono;
+
+            document.querySelectorAll('.main-content > [id^="visao-"]').forEach(view => {
+                const chave = permissaoAdminParaTela(view.id);
+                view.hidden = view.id === 'visao-admins' ? !adminDono : !adminTemPermissao(chave);
+                view.style.display = 'none';
+            });
+
+            const primeiraTela = ADMIN_PERMISSION_TABS.find(tab => tab.key.startsWith('visao-') && adminTemPermissao(tab.key));
+            if (primeiraTela) {
+                const menu = document.querySelector(`[data-admin-permission="${primeiraTela.key}"]`);
+                exibirTela(primeiraTela.key, menu);
+            } else if (adminTemPermissao('suporte')) {
+                exibirTela('visao-chat', null);
+            }
+        }
 
         let alunoSelecionado = null;
         let emManutencao = false;
@@ -868,6 +939,10 @@
         });
 
         function exibirTela(id, elemento) {
+            const chavePermissao = permissaoAdminParaTela(id);
+            if (!document.getElementById(id) || (id === 'visao-admins' ? !adminDono : !adminTemPermissao(chavePermissao))) {
+                return false;
+            }
             if (window.matchMedia('(max-width: 900px)').matches) fecharMenuLateral();
             document.querySelectorAll('.main-content > [id^="visao-"]').forEach(view => {
                 view.style.display = 'none';
@@ -890,6 +965,7 @@
             if(id === 'visao-geral') carregarMetricas();
             if(id !== 'visao-turmas') pararQrChamada();
             if(id === 'visao-turmas') carregarAlunos().then(() => carregarChamadaTurma());
+            return true;
         }
 
         function toggleSubmenuComunicacao() {
@@ -1722,7 +1798,7 @@
                             <button class="btn" style="padding:8px; background:rgba(224,176,74,.16); color:#e0b04a; font-weight:700;" onclick="enviarResetSenha(this.closest(\'tr\').dataset.email)"><i class="fas fa-key"></i> Resetar senha</button>
                             <button class="btn" style="padding:8px; background:rgba(45,212,191,.16); color:#2dd4bf; font-weight:700;" onclick="abrirVerificacaoModulos(this.closest(\'tr\').dataset.email)">Verificar Módulos</button>
                             <button class="btn" style="padding:8px; background:rgba(52,211,153,.16); color:#34d399; font-weight:700;" onclick="abrirAnotacoes(this.closest(\'tr\').dataset.email)"><i class="fas fa-sticky-note"></i> Consultar anotações</button>
-                            <button class="btn btn-primary" style="padding:8px;" onclick="iniciarChatDireto(this.closest(\'tr\').dataset.email)"><i class="fas fa-comment-dots"></i> Chat direto</button>
+                            ${adminTemPermissao('suporte') ? `<button class="btn btn-primary" style="padding:8px;" onclick="iniciarChatDireto(this.closest('tr').dataset.email)"><i class="fas fa-comment-dots"></i> Chat direto</button>` : ''}
                         </div>
                     </td>
                 </tr>
@@ -2727,8 +2803,9 @@
             if (!confirm(`Enviar um link de redefinição de senha para ${email}?`)) return;
 
             try {
-                const redirectTo = new URL('reset-senha.html', window.location.href).href;
-                const { error } = await _supabase.auth.resetPasswordForEmail(email, { redirectTo });
+                const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: URL_RESET_SENHA
+                });
                 if (error) throw error;
                 alert(`Link de redefinição enviado para ${email}.`);
             } catch (err) {
@@ -3035,6 +3112,7 @@
         }
 
         async function abrirChamadoPrioritario() {
+            if (!adminTemPermissao('suporte')) return;
             await carregarContatos();
             const lista = document.getElementById('lista-contatos');
             const chamado = lista.querySelector('.contato-ticket.tem-nao-lidas [data-abrir-ticket]')
@@ -3074,6 +3152,7 @@
         }
 
         function abrirChat(ticket) {
+            if (!adminTemPermissao('suporte')) return;
             const email = ticketToEmail[ticket];
             if (!email) return;
             alunoSelecionado = email;
@@ -3086,6 +3165,7 @@
         }
 
         async function iniciarChatDireto(email) {
+            if (!adminTemPermissao('suporte')) return;
             const aluno = todosAlunos.find(item => item.email.toLowerCase() === email.toLowerCase());
             if (!aluno) {
                 alert('Não foi possível localizar os dados deste aluno. Atualize a lista e tente novamente.');
@@ -3274,39 +3354,84 @@
         // INIT
         let emailAdminLogado = '';
         async function carregarAdmins() {
-            const { data, error } = await _supabase.from('adm_mail').select('email,criado_em').order('criado_em');
+            if (!adminDono) return;
+            const { data, error } = await _supabase.from('adm_mail').select('email,criado_em,permissoes').order('criado_em');
             if (error) { alert('Não foi possível carregar os administradores: ' + error.message); return; }
             document.getElementById('tabela-admins').innerHTML = (data || []).map(a => {
-                const eu = a.email === emailAdminLogado;
+                const email = String(a.email || '').toLowerCase();
+                const dono = email === ADMIN_OWNER_EMAIL;
+                const permissoes = dono ? ADMIN_PERMISSION_TABS.map(tab => tab.key) : (Array.isArray(a.permissoes) ? a.permissoes : []);
+                const selecionadas = permissoes.filter(chave => ADMIN_PERMISSION_TABS.some(tab => tab.key === chave));
+                const resumo = selecionadas.length
+                    ? ADMIN_PERMISSION_TABS.filter(tab => selecionadas.includes(tab.key)).map(tab => tab.label).join(', ')
+                    : 'Nenhuma aba permitida';
+                const dataAdicao = a.criado_em ? new Date(a.criado_em).toLocaleDateString('pt-BR') : '—';
                 return `<tr data-email="${escaparHtml(a.email)}">
-                    <td><b>${escaparHtml(a.email)}</b>${eu ? ' <span class="status-badge status-aprovado">você</span>' : ''}</td>
-                    <td>${new Date(a.criado_em).toLocaleDateString('pt-BR')}</td>
-                    <td>${eu ? '' : `<button class="btn" style="background:rgba(239,68,68,.16);color:#fca5a5;font-weight:700" onclick="removerAdmin(this.closest('tr').dataset.email)">Remover</button>`}</td>
+                    <td>
+                        <b>${escaparHtml(a.email)}</b>${dono ? ' <span class="status-badge status-aprovado">dono</span>' : ''}
+                        ${dono ? '<div class="permissoes-resumo">Acesso completo e permanente.</div>' : `
+                            <details>
+                                <summary class="permissoes-resumo">Abas: ${escaparHtml(resumo)} · Editar</summary>
+                                <fieldset class="permissoes-admin">${ADMIN_PERMISSION_TABS.map(tab => `
+                                    <label><input type="checkbox" value="${tab.key}" ${selecionadas.includes(tab.key) ? 'checked' : ''}> ${tab.label}</label>
+                                `).join('')}</fieldset>
+                                <button type="button" class="btn btn-primary" onclick="salvarPermissoesAdmin(this)">Salvar permissões</button>
+                            </details>
+                        `}
+                    </td>
+                    <td>${dataAdicao}</td>
+                    <td>${dono ? '' : `<button class="btn" style="background:rgba(239,68,68,.16);color:#fca5a5;font-weight:700" onclick="removerAdmin(this.closest('tr').dataset.email)">Remover</button>`}</td>
                 </tr>`;
             }).join('');
         }
         async function adicionarAdmin() {
+            if (!adminDono) return;
             const campo = document.getElementById('novo-adm');
             const email = campo.value.trim().toLowerCase();
             if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('Digite um e-mail válido.'); return; }
-            const { error } = await _supabase.from('adm_mail').insert([{ email, criado_por: emailAdminLogado }]);
+            if (email === ADMIN_OWNER_EMAIL) { alert('Este e-mail já é o dono permanente do painel.'); return; }
+            const permissoes = Array.from(document.querySelectorAll('#novo-adm-permissoes input:checked'), input => input.value);
+            if (!permissoes.length) { alert('Selecione pelo menos uma aba para este administrador.'); return; }
+            const { error } = await _supabase.from('adm_mail').insert([{ email, criado_por: emailAdminLogado, permissoes }]);
             if (error) { alert(error.code === '23505' ? 'Este e-mail já é administrador.' : 'Erro ao adicionar: ' + error.message); return; }
-            campo.value = ''; carregarAdmins();
+            campo.value = '';
+            document.querySelectorAll('#novo-adm-permissoes input').forEach(input => { input.checked = false; });
+            await carregarAdmins();
+        }
+        async function salvarPermissoesAdmin(botao) {
+            if (!adminDono) return;
+            const linha = botao.closest('tr');
+            const email = linha && linha.dataset.email;
+            if (!email || email.toLowerCase() === ADMIN_OWNER_EMAIL) return;
+            const permissoes = Array.from(linha.querySelectorAll('.permissoes-admin input:checked'), input => input.value);
+            if (!permissoes.length) { alert('Selecione pelo menos uma aba para este administrador.'); return; }
+            botao.disabled = true;
+            const { error } = await _supabase.from('adm_mail').update({ permissoes }).eq('email', email);
+            botao.disabled = false;
+            if (error) { alert('Erro ao salvar permissões: ' + error.message); return; }
+            await carregarAdmins();
         }
         async function removerAdmin(email) {
+            if (!adminDono || email.toLowerCase() === ADMIN_OWNER_EMAIL) return;
             if (!confirm(`Remover o acesso de administrador de ${email}?`)) return;
             const { error } = await _supabase.from('adm_mail').delete().eq('email', email);
             if (error) { alert('Erro ao remover: ' + error.message); return; }
-            carregarAdmins();
+            await carregarAdmins();
         }
 
         let painelIniciado = false;
         function iniciarPainel() {
             if (painelIniciado) return; painelIniciado = true;
-            carregarConfiguracoes(); carregarAlunos(); carregarContatos(); carregarMetricas();
-            iniciarRealtimeAdmin(); iniciarRealtimeConfiguracoes();
+            carregarConfiguracoes();
+            if (adminTemPermissao('suporte')) {
+                carregarContatos();
+                iniciarRealtimeAdmin();
+            }
+            if (adminTemPermissao('visao-geral')) carregarMetricas();
+            iniciarRealtimeConfiguracoes();
             setInterval(() => {
                 if (document.hidden) return;
+                if (!adminTemPermissao('suporte')) return;
                 if (alunoSelecionado) carregarMensagens();
                 carregarContatos();
             }, 15000);
@@ -3315,8 +3440,32 @@
             const { data: { session } } = await _supabase.auth.getSession();
             if (!session) return;
             emailAdminLogado = (session.user.email || '').toLowerCase();
-            const { data: ok } = await _supabase.rpc('is_admin');
-            if (ok === true) { document.getElementById('gate').style.display = 'none'; iniciarPainel(); return; }
+            const { data: ok, error: erroAdmin } = await _supabase.rpc('is_admin');
+            if (erroAdmin) {
+                document.getElementById('gate-msg').textContent = 'Não foi possível verificar o acesso administrativo. Tente novamente.';
+                console.error('Erro ao verificar administrador:', erroAdmin);
+                return;
+            }
+            if (ok === true) {
+                adminDono = emailAdminLogado === ADMIN_OWNER_EMAIL;
+                if (adminDono) {
+                    permissoesAdmin = ADMIN_PERMISSION_TABS.map(tab => tab.key);
+                } else {
+                    const { data: admin, error } = await _supabase.from('adm_mail').select('permissoes').eq('email', emailAdminLogado).maybeSingle();
+                    if (error || !admin) {
+                        document.getElementById('gate-msg').textContent = 'Não foi possível carregar suas permissões. Entre em contato com o dono do painel.';
+                        if (error) console.error('Erro ao carregar permissões administrativas:', error);
+                        return;
+                    }
+                    permissoesAdmin = Array.isArray(admin.permissoes)
+                        ? admin.permissoes.filter(chave => ADMIN_PERMISSION_TABS.some(tab => tab.key === chave))
+                        : [];
+                }
+                document.getElementById('gate').style.display = 'none';
+                aplicarPermissoesAdmin();
+                iniciarPainel();
+                return;
+            }
             await _supabase.auth.signOut();
             document.getElementById('gate-msg').textContent = 'Esta conta não tem permissão de administrador.';
         }
@@ -3327,7 +3476,7 @@
                 email: document.getElementById('gate-email').value.trim(), password: document.getElementById('gate-senha').value });
             btn.disabled = false;
             if (error) { msg.textContent = 'E-mail ou senha incorretos.'; return; }
-            verificarAdmin();
+            await verificarAdmin();
         }
         async function sairAdmin() { await _supabase.auth.signOut(); location.reload(); }
         document.getElementById('gate-senha').addEventListener('keydown', e => { if (e.key === 'Enter') entrarAdmin(); });

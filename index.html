@@ -325,6 +325,7 @@
     <script>
         const SUPABASE_URL = 'https://ityqcemfbdzgsfmyisqc.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_p6rMiOpEoL6smdIXgOaclQ_TNK0MwNA';
+        const URL_RESET_SENHA = 'https://joseleblanc.github.io/montagemcomputador/reset-senha.html';
         const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         let modoCadastro = false;
@@ -409,14 +410,16 @@
             const btnReset = document.getElementById('btn-reset');
             btnReset.disabled = true;
 
-            const redirectTo = new URL('reset-senha.html', window.location.href).href;
             try {
-                const { error } = await _supabase.auth.resetPasswordForEmail(email, { redirectTo });
+                const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: URL_RESET_SENHA
+                });
                 if (error) throw error;
                 exibirMensagem("Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.", "sucesso");
             } catch (error) {
                 console.error("Erro ao solicitar redefinição:", error);
-                exibirMensagem("Não foi possível enviar o link de recuperação. Tente novamente.", "erro");
+                const detalhe = error instanceof Error ? error.message : String(error);
+                exibirMensagem(`Não foi possível enviar o link de recuperação: ${detalhe}`, "erro");
             } finally {
                 btnReset.disabled = false;
             }
